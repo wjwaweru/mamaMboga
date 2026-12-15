@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer Account — Mama Mboga Fresh</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">Mama Mboga Fresh</a>
+        <nav class="primary-nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="catalogue.html" class="nav-link">Catalogue</a>
+          <a href="cart.html" class="nav-link">Cart</a>
+          <a href="checkout.html" class="nav-link">Checkout</a>
+          <a href="auth.html" class="nav-link active" data-account-link>Account</a>
+        </nav>
+        <a href="cart.html" class="btn btn-primary">Basket <span data-basket-count>(0)</span></a>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top:36px;max-width:560px;">
+      <h1>Customer Registration &amp; Login</h1>
+      <p class="product-meta">Protected by client-side JavaScript validation, PHP sessions, and secure POST transmission.</p>
+
+      <div id="auth-alert" style="margin-top:16px;"></div>
+
+      <!-- Registration Form -->
+      <form id="register-form" method="POST" novalidate class="card" style="margin-top:20px;">
+        <h2 style="margin-bottom:16px;">Create New Account</h2>
+
+        <div class="form-group">
+          <label class="form-label" for="reg_name">Full Name</label>
+          <input class="form-input" id="reg_name" name="full_name" type="text" required />
+          <div class="field-error" id="reg-err-name"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg_email">Email Address</label>
+          <input class="form-input" id="reg_email" name="email" type="email" required />
+          <div class="field-error" id="reg-err-email"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg_phone">Phone Number</label>
+          <input class="form-input" id="reg_phone" name="phone" type="tel" required />
+          <div class="field-error" id="reg-err-phone"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg_estate">Estate / Neighborhood</label>
+          <input class="form-input" id="reg_estate" name="estate" type="text" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="reg_password">Password</label>
+          <input class="form-input" id="reg_password" name="password" type="password" required />
+          <div class="field-error" id="reg-err-password"></div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Register via POST</button>
+      </form>
+
+      <!-- Login Form -->
+      <form id="login-form" method="POST" novalidate class="card" style="margin-top:24px;">
+        <h2 style="margin-bottom:16px;">Existing Customer Login</h2>
+
+        <div class="form-group">
+          <label class="form-label" for="login_email">Email Address</label>
+          <input class="form-input" id="login_email" name="email" type="email" required />
+          <div class="field-error" id="login-err-email"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="login_password">Password</label>
+          <input class="form-input" id="login_password" name="password" type="password" required />
+          <div class="field-error" id="login-err-password"></div>
+        </div>
+
+        <button type="submit" class="btn btn-outline" style="width:100%;">Sign In via POST</button>
+      </form>
+    </main>
+
+    <script src="assets/js/app.js"></script>
+    <script>
+      const alertBox = document.getElementById('auth-alert');
+
+      // Client-side JS validation preventing blank registration submission
+      document.getElementById('register-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        alertBox.innerHTML = '';
+
+        const fullName = document.getElementById('reg_name').value.trim();
+        const email = document.getElementById('reg_email').value.trim();
+        const phone = document.getElementById('reg_phone').value.trim();
+        const estate = document.getElementById('reg_estate').value.trim();
+        const password = document.getElementById('reg_password').value;
+
+        let valid = true;
+        document.getElementById('reg-err-name').textContent = fullName === '' ? 'Full name cannot be blank.' : '';
+        document.getElementById('reg-err-email').textContent = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Valid email is required.' : '';
+        document.getElementById('reg-err-phone').textContent = !/^[0-9+\-\s]{9,20}$/.test(phone) ? 'Valid phone number is required.' : '';
+        document.getElementById('reg-err-password').textContent = password.length < 6 ? 'Password must be at least 6 characters.' : '';
+
+        if (fullName === '' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^[0-9+\-\s]{9,20}$/.test(phone) || password.length < 6) {
+          valid = false;
+        }
+        if (!valid) return;
+
+        const res = await fetch('/api/register.php', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ full_name: fullName, email, phone, estate, password })
+        });
+        const data = await res.json();
+        alertBox.innerHTML = `<div class="alert-banner ${data.success ? 'alert-success' : 'alert-error'}">${escapeHtml(data.message)}</div>`;
+        if (data.success) syncSessionHeader();
+      });
+
+      // Client-side JS validation for login form
+      document.getElementById('login-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        alertBox.innerHTML = '';
+
+        const email = document.getElementById('login_email').value.trim();
+        const password = document.getElementById('login_password').value;
+
+        document.getElementById('login-err-email').textContent = email === '' ? 'Email cannot be blank.' : '';
+        document.getElementById('login-err-password').textContent = password === '' ? 'Password cannot be blank.' : '';
+        if (email === '' || password === '') return;
+
+        const res = await fetch('/api/login.php', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        alertBox.innerHTML = `<div class="alert-banner ${data.success ? 'alert-success' : 'alert-error'}">${escapeHtml(data.message)}</div>`;
+        if (data.success) syncSessionHeader();
+      });
+    </script>
+  </body>
+</html>

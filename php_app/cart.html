@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shopping Basket — Mama Mboga Fresh</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">Mama Mboga Fresh</a>
+        <nav class="primary-nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="catalogue.html" class="nav-link">Catalogue</a>
+          <a href="cart.html" class="nav-link active">Cart</a>
+          <a href="checkout.html" class="nav-link">Checkout</a>
+          <a href="auth.html" class="nav-link" data-account-link>Account</a>
+        </nav>
+        <a href="cart.html" class="btn btn-primary">Basket <span data-basket-count>(0)</span></a>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top:36px;">
+      <h1>Your Produce Basket</h1>
+      <div id="cart-container" style="margin-top:24px;"></div>
+    </main>
+
+    <script src="assets/js/app.js"></script>
+    <script>
+      function renderCart() {
+        const basket = getBasket();
+        const container = document.getElementById('cart-container');
+        if (basket.length === 0) {
+          container.innerHTML = `
+            <div class="card" style="text-align:center;">
+              <p>Your basket is currently empty.</p>
+              <a href="catalogue.html" class="btn btn-primary" style="margin-top:12px;">Browse Catalogue</a>
+            </div>`;
+          return;
+        }
+
+        let subtotal = 0;
+        const rowsHtml = basket
+          .map((item, index) => {
+            const lineTotal = item.product.price_kes * item.quantity;
+            subtotal += lineTotal;
+            return `
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--border-hairline);">
+                <div>
+                  <strong>${escapeHtml(item.product.name)}</strong>
+                  <div class="product-meta">KES ${Number(item.product.price_kes).toFixed(0)} × ${item.quantity}</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:12px;">
+                  <span class="price-mono">KES ${lineTotal.toFixed(0)}</span>
+                  <button type="button" class="btn btn-outline" onclick="removeLine(${index})">Remove</button>
+                </div>
+              </div>`;
+          })
+          .join('');
+
+        const deliveryFee = subtotal >= 1500 ? 0 : 150;
+        container.innerHTML = `
+          <div class="card">
+            ${rowsHtml}
+            <div style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;">
+              <div>
+                <div class="product-meta">Delivery: ${deliveryFee === 0 ? 'Free' : 'KES 150'}</div>
+                <div class="price-mono" style="font-size:1.25rem;margin-top:4px;">Total: KES ${(subtotal + deliveryFee).toFixed(0)}</div>
+              </div>
+              <a href="checkout.html" class="btn btn-primary">Proceed to Checkout</a>
+            </div>
+          </div>`;
+      }
+
+      window.removeLine = function (index) {
+        const basket = getBasket();
+        basket.splice(index, 1);
+        saveBasket(basket);
+        renderCart();
+      };
+
+      renderCart();
+    </script>
+  </body>
+</html>

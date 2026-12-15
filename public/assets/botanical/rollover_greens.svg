@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Sukuma Wiki and Spinach harvest card">
+  <rect width="800" height="600" fill="#1C3A2B"/>
+  <rect x="32" y="32" width="736" height="536" fill="none" stroke="#3D6B52" stroke-width="1.5"/>
+  <g transform="translate(400,220)">
+    <path d="M0 110 C-15 40 -12 -40 0 -130 C12 -40 15 40 0 110Z" fill="#7FB88D" opacity="0.25"/>
+    <path d="M0 95 C-85 55 -115 -45 -45 -115 C-10 -150 10 -150 45 -115 C115 -45 85 55 0 95Z" fill="none" stroke="#A8D5B3" stroke-width="3"/>
+    <path d="M0 95 L0 -125 M0 20 L-58 -25 M0 -20 L55 -60 M0 -55 L-42 -90 M0 45 L48 8" stroke="#A8D5B3" stroke-width="2" fill="none"/>
+  </g>
+  <text x="400" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#F4F1EA">Limuru Highland Harvest</text>
+  <text x="400" y="468" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#B5D3BE">Picked 5:30 AM · Crisp Leaf &amp; Tender Stem · Cold-Water Rinsed</text>
+</svg>

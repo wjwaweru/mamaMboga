@@ -1,0 +1,6 @@
+{
+  "name": "Mama Mboga Fresh",
+  "description": "Digital Mama Mboga e-commerce storefront for fresh Kenyan farm produce with dynamic catalogue, customer accounts, basket, and pay-on-delivery checkout.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

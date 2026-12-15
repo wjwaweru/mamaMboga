@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Kikapu Weekly Family Basket contents overview">
+  <rect width="800" height="600" fill="#2A2620"/>
+  <rect x="32" y="32" width="736" height="536" fill="none" stroke="#6B604E" stroke-width="1.5"/>
+  <g transform="translate(400,225)" stroke="#E5D5B5" stroke-width="2.5" fill="none">
+    <path d="M-130 -10 L130 -10 L95 105 L-95 105 Z"/>
+    <path d="M-95 -10 C-95 -95 95 -95 95 -10"/>
+    <line x1="-112" y1="30" x2="112" y2="30"/>
+    <line x1="-103" y1="68" x2="103" y2="68"/>
+  </g>
+  <text x="400" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#F4F1EA">7 kg Full Household Harvest</text>
+  <text x="400" y="468" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#D9CEB8">Greens · 2kg Tomatoes · 1kg Onions · 4 Avocados · Aromatics</text>
+</svg>

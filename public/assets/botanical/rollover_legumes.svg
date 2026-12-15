@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Ndengu and Nyayo Beans preparation guide">
+  <rect width="800" height="600" fill="#2A2922"/>
+  <rect x="32" y="32" width="736" height="536" fill="none" stroke="#615E4D" stroke-width="1.5"/>
+  <g transform="translate(400,220)" fill="none" stroke="#D7CEB2" stroke-width="2.5">
+    <ellipse cx="-65" cy="0" rx="52" ry="30" transform="rotate(-25 -65 0)"/>
+    <ellipse cx="65" cy="0" rx="52" ry="30" transform="rotate(25 65 0)"/>
+    <circle cx="0" cy="-45" r="24"/>
+  </g>
+  <text x="400" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#F4F1EA">Embu &amp; Kirinyaga Legumes</text>
+  <text x="400" y="468" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#D5D0BE">Hand-Winnowed Stone-Free · Tender 45-Min Simmer</text>
+</svg>

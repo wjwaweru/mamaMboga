@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Produce Catalogue — Mama Mboga Fresh</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">Mama Mboga Fresh</a>
+        <nav class="primary-nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="catalogue.html" class="nav-link active">Catalogue</a>
+          <a href="cart.html" class="nav-link">Cart</a>
+          <a href="checkout.html" class="nav-link">Checkout</a>
+          <a href="auth.html" class="nav-link" data-account-link>Account</a>
+        </nav>
+        <a href="cart.html" class="btn btn-primary">Basket <span data-basket-count>(0)</span></a>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top:36px;">
+      <h1>Fresh Produce Catalogue</h1>
+      <p class="product-meta">Dynamically retrieved from the MySQL products table via PHP.</p>
+
+      <div id="category-tabs" class="filter-bar"></div>
+      <div id="catalogue-grid" class="product-grid"></div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">Mama Mboga Fresh — Pay on Delivery Available Daily</div>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+    <script>
+      let activeCategory = 'All';
+
+      function loadCatalogue(category) {
+        const qs = category && category !== 'All' ? `?category=${encodeURIComponent(category)}` : '';
+        fetch(`/api/products.php${qs}`)
+          .then((res) => res.json())
+          .then((data) => {
+            const tabsEl = document.getElementById('category-tabs');
+            if (!tabsEl.hasChildNodes() && Array.isArray(data.categories)) {
+              ['All', ...data.categories].forEach((cat) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `filter-tab ${cat === activeCategory ? 'active' : ''}`;
+                btn.textContent = cat;
+                btn.addEventListener('click', () => {
+                  activeCategory = cat;
+                  tabsEl.querySelectorAll('.filter-tab').forEach((t) => t.classList.remove('active'));
+                  btn.classList.add('active');
+                  loadCatalogue(cat);
+                });
+                tabsEl.appendChild(btn);
+              });
+            }
+
+            const grid = document.getElementById('catalogue-grid');
+            grid.innerHTML = '';
+            (data.products || []).forEach((product) => {
+              grid.appendChild(createProductCardElement(product));
+            });
+          });
+      }
+
+      loadCatalogue('All');
+    </script>
+  </body>
+</html>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Tomatoes and Red Onions harvest card">
+  <rect width="800" height="600" fill="#3D1E19"/>
+  <rect x="32" y="32" width="736" height="536" fill="none" stroke="#7A453B" stroke-width="1.5"/>
+  <g transform="translate(400,220)">
+    <circle cx="-85" cy="0" r="78" fill="none" stroke="#E88D79" stroke-width="3"/>
+    <circle cx="-85" cy="0" r="56" fill="none" stroke="#E88D79" stroke-width="1.5" stroke-dasharray="6 5"/>
+    <path d="M-85 -78 L-85 78 M-163 0 L-7 0" stroke="#E88D79" stroke-width="1.5" opacity="0.7"/>
+    <circle cx="95" cy="0" r="74" fill="none" stroke="#D9A7C7" stroke-width="3"/>
+    <circle cx="95" cy="0" r="52" fill="none" stroke="#D9A7C7" stroke-width="1.5"/>
+    <circle cx="95" cy="0" r="30" fill="none" stroke="#D9A7C7" stroke-width="1.5"/>
+    <circle cx="95" cy="0" r="10" fill="#D9A7C7" opacity="0.6"/>
+  </g>
+  <text x="400" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#F4F1EA">Loitoktok &amp; Kajiado Selection</text>
+  <text x="400" y="468" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#E3C1BA">Thick-Walled Cooking Tomatoes · Sharp Red Onion Rings</text>
+</svg>

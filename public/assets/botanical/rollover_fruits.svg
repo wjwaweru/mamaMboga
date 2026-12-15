@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Bananas and Mangoes orchard harvest card">
+  <rect width="800" height="600" fill="#3B2E1A"/>
+  <rect x="32" y="32" width="736" height="536" fill="none" stroke="#7E653E" stroke-width="1.5"/>
+  <g transform="translate(400,220)">
+    <path d="M-145 55 Q-70 95 15 -25 Q-30 25 -145 55Z" fill="#E8C252" stroke="#FFF2C2" stroke-width="2"/>
+    <path d="M-125 80 Q-40 120 45 -5 Q-10 45 -125 80Z" fill="#D9AE3B" stroke="#FFF2C2" stroke-width="2"/>
+    <ellipse cx="105" cy="18" rx="68" ry="82" transform="rotate(18 105 18)" fill="#E37D3B" stroke="#FFD6BA" stroke-width="2.5"/>
+  </g>
+  <text x="400" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#F4F1EA">Kisii &amp; Makueni Orchard Sweet</text>
+  <text x="400" y="468" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#ECD8B2">Naturally Tree-Ripened · Zero Carbide · Fragrant Pulp</text>
+</svg>

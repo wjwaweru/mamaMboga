@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Kinangop Irish Potatoes culinary guide">
+  <rect width="800" height="600" fill="#32231B"/>
+  <rect x="32" y="32" width="736" height="536" fill="none" stroke="#735342" stroke-width="1.5"/>
+  <g transform="translate(400,220)">
+    <ellipse cx="0" cy="0" rx="130" ry="85" fill="none" stroke="#E5B99E" stroke-width="3"/>
+    <ellipse cx="0" cy="0" rx="102" ry="62" fill="none" stroke="#E5B99E" stroke-width="1.5" stroke-dasharray="8 6"/>
+  </g>
+  <text x="400" y="425" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#F4F1EA">Nyandarua Red-Skin Crop</text>
+  <text x="400" y="468" text-anchor="middle" font-family="sans-serif" font-size="18" fill="#DFC3B2">Brushed Clean · High Dry Matter · Mash, Roast &amp; Mukimo</text>
+</svg>

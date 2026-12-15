@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mama Mboga Fresh — Home</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">Mama Mboga Fresh</a>
+        <nav class="primary-nav">
+          <a href="index.html" class="nav-link active">Home</a>
+          <a href="catalogue.html" class="nav-link">Catalogue</a>
+          <a href="cart.html" class="nav-link">Cart</a>
+          <a href="checkout.html" class="nav-link">Checkout</a>
+          <a href="auth.html" class="nav-link" data-account-link>Account</a>
+        </nav>
+        <a href="cart.html" class="btn btn-primary">Basket <span data-basket-count>(0)</span></a>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero-grid">
+        <div class="card">
+          <p class="product-meta">Limuru, Loitoktok &amp; Muranga Morning Harvest</p>
+          <h1 class="hero-title">Your neighborhood Mama Mboga, freshly digital.</h1>
+          <p style="color: var(--text-secondary);">
+            Hand-sorted sukuma wiki, vine tomatoes, Hass avocados, and aromatic herbs delivered to your gate with Pay on Delivery.
+          </p>
+          <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;">
+            <a href="catalogue.html" class="btn btn-primary">Browse Catalogue</a>
+            <a href="auth.html" class="btn btn-outline">Create Account</a>
+          </div>
+        </div>
+        <div class="hero-photo">
+          <img src="/src/assets/images/hero_mama_mboga_harvest_1797357215770.jpg" alt="Fresh Kenyan produce kikapu basket" />
+        </div>
+      </section>
+
+      <section style="margin-top:32px;">
+        <h2>Today's Market Picks</h2>
+        <p class="product-meta">Hover over any produce image to preview harvest details (JavaScript rollover).</p>
+        <div id="featured-grid" class="product-grid"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        Mama Mboga Fresh — N-Tier HTML/CSS/JS + PHP + MySQL Prototype (CIT 3304 / CIT 3301)
+      </div>
+    </footer>
+
+    <script src="assets/js/app.js"></script>
+    <script>
+      // Fetch featured produce dynamically from MySQL via PHP endpoint
+      fetch('/api/products.php?featured=1')
+        .then((res) => res.json())
+        .then((data) => {
+          const grid = document.getElementById('featured-grid');
+          (data.products || []).forEach((product) => {
+            grid.appendChild(createProductCardElement(product));
+          });
+        });
+    </script>
+  </body>
+</html>

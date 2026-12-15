@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Detail — Mama Mboga Fresh</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">Mama Mboga Fresh</a>
+        <nav class="primary-nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="catalogue.html" class="nav-link active">Catalogue</a>
+          <a href="cart.html" class="nav-link">Cart</a>
+          <a href="checkout.html" class="nav-link">Checkout</a>
+          <a href="auth.html" class="nav-link" data-account-link>Account</a>
+        </nav>
+        <a href="cart.html" class="btn btn-primary">Basket <span data-basket-count>(0)</span></a>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top:36px;">
+      <a href="catalogue.html" class="product-meta">← Back to Catalogue</a>
+      <div id="product-detail" class="hero-grid" style="margin-top:16px;"></div>
+    </main>
+
+    <script src="assets/js/app.js"></script>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const productId = params.get('id') || '1';
+
+      fetch(`/api/products.php?id=${encodeURIComponent(productId)}`)
+        .then((res) => res.json())
+        .then((data) => {
+          const p = data.product;
+          const container = document.getElementById('product-detail');
+          if (!p) {
+            container.innerHTML = '<div class="card"><p>Produce item not found.</p></div>';
+            return;
+          }
+
+          container.innerHTML = `
+            <div class="hero-photo">
+              <img id="detail-img" src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" />
+            </div>
+            <div class="card">
+              <div class="product-meta">${escapeHtml(p.category)} · ${escapeHtml(p.origin)}</div>
+              <h1 style="margin-top:8px;">${escapeHtml(p.name)}</h1>
+              <p class="price-mono" style="font-size:1.5rem;margin:12px 0;">KES ${Number(p.price_kes).toFixed(0)}</p>
+              <p style="color:var(--text-secondary);">${escapeHtml(p.description)}</p>
+              <p class="product-meta" style="margin-top:12px;">${escapeHtml(p.unit)} · ${p.stock_qty} in stock</p>
+              <div style="display:flex;gap:12px;margin-top:24px;">
+                <button type="button" id="add-btn" class="btn btn-primary">Add to Basket</button>
+                <a href="cart.html" class="btn btn-outline">View Cart</a>
+              </div>
+            </div>
+          `;
+
+          const detailImg = document.getElementById('detail-img');
+          detailImg.addEventListener('mouseenter', () => { detailImg.src = p.rollover_image_url; });
+          detailImg.addEventListener('mouseleave', () => { detailImg.src = p.image_url; });
+
+          document.getElementById('add-btn').addEventListener('click', (e) => {
+            addToBasket(p, 1);
+            e.currentTarget.textContent = 'Added to Basket';
+          });
+        });
+    </script>
+  </body>
+</html>

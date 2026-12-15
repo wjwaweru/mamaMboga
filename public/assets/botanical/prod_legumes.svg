@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Sorted Ndengu and Nyayo Beans botanical plate">
+  <rect width="800" height="600" fill="#F4F1EA"/>
+  <rect x="32" y="32" width="736" height="536" fill="none" stroke="#D9D3C5" stroke-width="1.5"/>
+  <g transform="translate(260,295)">
+    <circle cx="0" cy="0" r="115" fill="#EAE4D5" stroke="#B7AE9B" stroke-width="2"/>
+    <g fill="#4F7744" stroke="#2D4A27" stroke-width="1.2">
+      <ellipse cx="-42" cy="-35" rx="18" ry="13" transform="rotate(20 -42 -35)"/>
+      <ellipse cx="-5" cy="-48" rx="18" ry="13" transform="rotate(-10 -5 -48)"/>
+      <ellipse cx="38" cy="-32" rx="18" ry="13" transform="rotate(35 38 -32)"/>
+      <ellipse cx="-55" cy="8" rx="18" ry="13" transform="rotate(-25 -55 8)"/>
+      <ellipse cx="-12" cy="2" rx="18" ry="13" transform="rotate(15 -12 2)"/>
+      <ellipse cx="35" cy="12" rx="18" ry="13" transform="rotate(-18 35 12)"/>
+      <ellipse cx="-32" cy="48" rx="18" ry="13" transform="rotate(10 -32 48)"/>
+      <ellipse cx="18" cy="52" rx="18" ry="13" transform="rotate(-30 18 52)"/>
+      <ellipse cx="58" cy="-8" rx="17" ry="12" transform="rotate(42 58 -8)"/>
+    </g>
+  </g>
+  <g transform="translate(530,295)">
+    <circle cx="0" cy="0" r="115" fill="#EAE4D5" stroke="#B7AE9B" stroke-width="2"/>
+    <g fill="#8F3B2B" stroke="#4D1B12" stroke-width="1.4">
+      <ellipse cx="-38" cy="-38" rx="26" ry="16" transform="rotate(-22 -38 -38)"/>
+      <ellipse cx="18" cy="-42" rx="26" ry="16" transform="rotate(18 18 -42)"/>
+      <ellipse cx="-48" cy="12" rx="26" ry="16" transform="rotate(28 -48 12)"/>
+      <ellipse cx="8" cy="6" rx="26" ry="16" transform="rotate(-12 8 6)"/>
+      <ellipse cx="52" cy="22" rx="26" ry="16" transform="rotate(38 52 22)"/>
+      <ellipse cx="-18" cy="55" rx="26" ry="16" transform="rotate(-8 -18 55)"/>
+    </g>
+  </g>
+  <text x="400" y="510" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#263128" letter-spacing="1">Vigna radiata &amp; Phaseolus vulgaris · Embu Season Crop</text>
+</svg>

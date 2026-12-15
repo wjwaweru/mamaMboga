@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pay-on-Delivery Checkout — Mama Mboga Fresh</title>
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="index.html" class="brand-wordmark">Mama Mboga Fresh</a>
+        <nav class="primary-nav">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="catalogue.html" class="nav-link">Catalogue</a>
+          <a href="cart.html" class="nav-link">Cart</a>
+          <a href="checkout.html" class="nav-link active">Checkout</a>
+          <a href="auth.html" class="nav-link" data-account-link>Account</a>
+        </nav>
+        <a href="cart.html" class="btn btn-primary">Basket <span data-basket-count>(0)</span></a>
+      </div>
+    </header>
+
+    <main class="container" style="padding-top:36px;max-width:680px;">
+      <h1>Pay-on-Delivery Checkout</h1>
+      <p class="product-meta">No online payment integration required. Settle via cash or mobile transfer upon delivery.</p>
+
+      <div id="checkout-status"></div>
+
+      <form id="checkout-form" method="POST" novalidate class="card" style="margin-top:20px;">
+        <div class="form-group">
+          <label class="form-label" for="customer_name">Recipient Full Name</label>
+          <input class="form-input" id="customer_name" name="customer_name" type="text" required />
+          <div class="field-error" id="err-name"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="customer_phone">Phone Number</label>
+          <input class="form-input" id="customer_phone" name="customer_phone" type="tel" required />
+          <div class="field-error" id="err-phone"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="delivery_address">Estate &amp; House Number</label>
+          <input class="form-input" id="delivery_address" name="delivery_address" type="text" required />
+          <div class="field-error" id="err-address"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="delivery_notes">Delivery Notes (Optional)</label>
+          <textarea class="form-input" id="delivery_notes" name="delivery_notes" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;">Confirm Pay-on-Delivery Order</button>
+      </form>
+    </main>
+
+    <script src="assets/js/app.js"></script>
+    <script>
+      document.getElementById('checkout-form').addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const statusEl = document.getElementById('checkout-status');
+        statusEl.innerHTML = '';
+
+        const customerName = document.getElementById('customer_name').value.trim();
+        const customerPhone = document.getElementById('customer_phone').value.trim();
+        const deliveryAddress = document.getElementById('delivery_address').value.trim();
+        const deliveryNotes = document.getElementById('delivery_notes').value.trim();
+        const basket = getBasket();
+
+        // Client-side JS validation
+        let hasError = false;
+        document.getElementById('err-name').textContent = customerName.length < 2 ? 'Full name is required.' : '';
+        document.getElementById('err-phone').textContent = !/^[0-9+\-\s]{9,20}$/.test(customerPhone) ? 'Valid phone number is required.' : '';
+        document.getElementById('err-address').textContent = deliveryAddress.length < 5 ? 'Delivery address is required.' : '';
+        if (customerName.length < 2 || !/^[0-9+\-\s]{9,20}$/.test(customerPhone) || deliveryAddress.length < 5) {
+          hasError = true;
+        }
+        if (basket.length === 0) {
+          statusEl.innerHTML = '<div class="alert-banner alert-error">Your basket is empty.</div>';
+          hasError = true;
+        }
+        if (hasError) return;
+
+        const response = await fetch('/api/checkout.php', {
+          method: 'POST',
+          credentials: 'include',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            customer_name: customerName,
+            customer_phone: customerPhone,
+            delivery_address: deliveryAddress,
+            delivery_notes: deliveryNotes,
+            items: basket.map((b) => ({ product_id: b.product.id, quantity: b.quantity }))
+          })
+        });
+
+        const data = await response.json();
+        if (!response.ok || !data.success) {
+          statusEl.innerHTML = `<div class="alert-banner alert-error">${escapeHtml(data.message)}</div>`;
+          return;
+        }
+
+        saveBasket([]);
+        document.getElementById('checkout-form').style.display = 'none';
+        statusEl.innerHTML = `
+          <div class="card alert-success" style="margin-top:20px;">
+            <h2>Order #${escapeHtml(data.order.order_number)} Confirmed</h2>
+            <p>${escapeHtml(data.message)}</p>
+            <p class="price-mono">Total Due on Delivery: KES ${Number(data.order.total_kes).toFixed(0)}</p>
+          </div>`;
+      });
+    </script>
+  </body>
+</html>
